@@ -235,6 +235,11 @@
                       </p>
                     </div>
                   </div>
+
+
+                    <!-- Right Side Of Navbar -->
+                    
+                  
                   <!--end::Message-->
                 </a>
                 <div class="dropdown-divider"></div>
@@ -406,54 +411,53 @@
             <!--end::Color Mode Toggle-->
 
             <!--begin::User Menu Dropdown-->
+            @auth
             <li class="nav-item dropdown user-menu">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                 <img
-                  src="./assets/img/user2-160x160.jpg"
+                  src="{{ asset('dist/img/user2-160x160.jpg') }}"
                   class="user-image rounded-circle shadow"
-                  alt="Alexander Pierce"
+                  alt="Usuario"
                 />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
+                <span class="d-none d-xl-inline">{{ Auth::user()->name }}</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
+
+                
                 <li class="user-header text-bg-primary">
                   <img
-                    src="./assets/img/user2-160x160.jpg"
+                    src="{{ asset('dist/img/user2-160x160.jpg') }}"
                     class="rounded-circle shadow"
-                    alt="Alexander Pierce"
+                    alt="Usuario"
                   />
                   <p>
-                    Alexander Pierce - Web Developer
-                    <small>Member since Nov. 2023</small>
+                    {{ Auth::user()->name }} - Web Developer
+                    <small>Member since {{ Auth::user()->created_at->format('M. Y') }}</small>
                   </p>
                 </li>
+
+                
                 <!--end::User Image-->
-                <!--begin::Menu Body-->
-                <li class="user-body">
-                  <!--begin::Row-->
-                  <div class="row">
-                    <div class="col-4 text-center">
-                      <a href="#">Followers</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Sales</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Friends</a>
-                    </div>
-                  </div>
-                  <!--end::Row-->
-                </li>
+              
                 <!--end::Menu Body-->
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
-                  <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <a href="#" class="btn btn-outline-secondary">Perfil</a>
+                  <a href="{{ route('logout') }}" class="btn btn-outline-danger float-end" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    {{ __('Logout') }}
+                  </a>
+                  <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
             </li>
+@endauth
+
+                    <!-- Right Side Of Navbar -->
+                    
             <!--end::User Menu Dropdown-->
           </ul>
           <!--end::End Navbar Links-->
@@ -469,7 +473,7 @@
           <a href="./index.html" class="brand-link">
             <!--begin::Brand Image-->
             <img
-              src="./assets/img/AdminLTELogo.png"
+              src="{{ asset('dist/img/AdminLTELogo.png') }}"
               alt="AdminLTE Logo"
               class="brand-image opacity-75 shadow"
             />
