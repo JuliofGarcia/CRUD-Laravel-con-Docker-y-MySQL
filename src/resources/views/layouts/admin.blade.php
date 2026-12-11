@@ -57,11 +57,9 @@
   <!--begin::Primary Meta Tags-->
   <meta name="title" content="Crud Laravel" />
   <meta name="author" content="ColorlibHQ" />
-  <meta
-    name="description"
+  <meta name="description"
     content="Crud Laravel is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind." />
-  <meta
-    name="keywords"
+  <meta name="keywords"
     content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel" />
   <!--end::Primary Meta Tags-->
 
@@ -73,32 +71,28 @@
   <!--end::Accessibility Features-->
 
   <!--begin::Fonts-->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css"
-    integrity="sha256-VzMk9RVNVApO0cXfOO7il3dD8OPyu0aDyyLDd8EEGk8="
-    crossorigin="anonymous"
-    media="print"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css"
+    integrity="sha256-VzMk9RVNVApO0cXfOO7il3dD8OPyu0aDyyLDd8EEGk8=" crossorigin="anonymous" media="print"
     onload="this.media = 'all'" />
   <!--end::Fonts-->
 
   <!--begin::Third Party Plugin(OverlayScrollbars)-->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
     crossorigin="anonymous" />
   <!--end::Third Party Plugin(OverlayScrollbars)-->
 
   <!--begin::Third Party Plugin(Bootstrap Icons)-->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
     crossorigin="anonymous" />
   <!--end::Third Party Plugin(Bootstrap Icons)-->
 
   <!--begin::Required Plugin(AdminLTE)-->
   <link rel="stylesheet" href="{{ asset('dist/css/adminlte.css') }}" />
   <!--end::Required Plugin(AdminLTE)-->
+
+   <!--SweetAlert2-->
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 <!--end::Head-->
 <!--begin::Body-->
@@ -113,18 +107,13 @@
         <!--begin::Start Navbar Links-->
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a
-              class="nav-link"
-              data-lte-toggle="sidebar"
-              href="#"
-              role="button"
-              aria-label="Toggle sidebar">
+            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
               <i class="bi bi-list"></i>
             </a>
           </li>
 
-         
-         
+
+
         </ul>
         <!--end::Start Navbar Links-->
 
@@ -132,16 +121,12 @@
         <!--begin::End Navbar Links-->
         <ul class="navbar-nav ms-auto">
           <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-  
-        
+
+
 
           <!--begin::Fullscreen Toggle-->
           <li class="nav-item">
-            <a
-              class="nav-link"
-              href="#"
-              data-lte-toggle="fullscreen"
-              aria-label="Toggle fullscreen">
+            <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Toggle fullscreen">
               <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
               <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
             </a>
@@ -150,26 +135,16 @@
 
           <!--begin::Color Mode Toggle (#6010)-->
           <li class="nav-item dropdown">
-            <a
-              class="nav-link"
-              href="#"
-              id="bd-theme"
-              aria-label="Toggle color scheme"
-              data-bs-toggle="dropdown"
+            <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme" data-bs-toggle="dropdown"
               aria-expanded="false">
               <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
               <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
               <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
             </a>
-            <ul
-              class="dropdown-menu dropdown-menu-end"
-              aria-labelledby="bd-theme"
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme"
               style="--bs-dropdown-min-width: 8rem">
               <li>
-                <button
-                  type="button"
-                  class="dropdown-item d-flex align-items-center"
-                  data-bs-theme-value="light"
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light"
                   aria-pressed="false">
                   <i class="bi bi-sun-fill me-2"></i>
                   Light
@@ -177,10 +152,7 @@
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  class="dropdown-item d-flex align-items-center"
-                  data-bs-theme-value="dark"
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark"
                   aria-pressed="false">
                   <i class="bi bi-moon-fill me-2"></i>
                   Dark
@@ -188,10 +160,7 @@
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  class="dropdown-item d-flex align-items-center active"
-                  data-bs-theme-value="auto"
+                <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto"
                   aria-pressed="true">
                   <i class="bi bi-circle-half me-2"></i>
                   Auto
@@ -204,46 +173,43 @@
 
           <!--begin::User Menu Dropdown-->
           @auth
-          <li class="nav-item dropdown user-menu">
-            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-              <img
-                src="{{ asset('dist/assets/img/user2-160x160.jpg') }}"
-                class="user-image rounded-circle shadow"
-                alt="Usuario" />
-              <span class="d-none d-xl-inline">{{ Auth::user()->name }}</span>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-              <!--begin::User Image-->
-
-
-              <li class="user-header text-bg-primary">
-                <img
-                  src="{{ asset('dist/assets/img/user2-160x160.jpg') }}"
-                  class="rounded-circle shadow"
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="user-image rounded-circle shadow"
                   alt="Usuario" />
-                <p>
-                  {{ Auth::user()->name }} - Web Developer
-                  <small>Member since {{ Auth::user()->created_at->format('M. Y') }}</small>
-                </p>
-              </li>
+                <span class="d-none d-xl-inline">{{ Auth::user()->name }}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <!--begin::User Image-->
 
 
-              <!--end::User Image-->
+                <li class="user-header text-bg-primary">
+                  <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="rounded-circle shadow"
+                    alt="Usuario" />
+                  <p>
+                    {{ Auth::user()->name }} - Web Developer
+                    <small>Member since {{ Auth::user()->created_at->format('M. Y') }}</small>
+                  </p>
+                </li>
 
-              <!--end::Menu Body-->
-              <!--begin::Menu Footer-->
-              <li class="user-footer">
-                <a href="#" class="btn btn-outline-secondary">Perfil</a>
-                <a href="{{ route('logout') }}" class="btn btn-outline-danger float-end" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                  {{ __('Logout') }}
-                </a>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                  @csrf
-                </form>
-              </li>
-              <!--end::Menu Footer-->
-            </ul>
-          </li>
+
+                <!--end::User Image-->
+
+                <!--end::Menu Body-->
+                <!--begin::Menu Footer-->
+                <li class="user-footer">
+                  <a href="#" class="btn btn-outline-secondary">Perfil</a>
+                  <a href="{{ route('logout') }}" class="btn btn-outline-danger float-end"
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    {{ __('Logout') }}
+                  </a>
+                  <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                    @csrf
+                  </form>
+                </li>
+                <!--end::Menu Footer-->
+              </ul>
+            </li>
           @endauth
 
           <!-- Right Side Of Navbar -->
@@ -262,9 +228,7 @@
         <!--begin::Brand Link-->
         <a href="{{ url('/admin') }}" class="brand-link">
           <!--begin::Brand Image-->
-          <img
-            src="{{ asset('dist/assets/img/AdminLTELogo.png') }}"
-            alt="Crud Laravel Logo"
+          <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="Crud Laravel Logo"
             class="brand-image opacity-75 shadow" />
           <!--end::Brand Image-->
           <!--begin::Brand Text-->
@@ -274,20 +238,16 @@
         <!--end::Brand Link-->
       </div>
       <!--end::Sidebar Brand-->
-     
+
       <!--end::Sidebar Search-->
       <!--begin::Sidebar Wrapper-->
       <div class="sidebar-wrapper">
         <nav class="mt-2" aria-label="Main navigation">
           <!--begin::Sidebar Menu-->
-          <ul
-            class="nav sidebar-menu flex-column"
-            data-lte-toggle="treeview"
-            data-accordion="false"
-            id="navigation">
+          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
             <li class="nav-item">
               <a href="#" class="nav-link">
-                 <i class="bi bi-person"></i>
+                <i class="bi bi-person"></i>
                 <p>
                   Usuarios
                   <i class="nav-arrow bi bi-chevron-right"></i>
@@ -296,11 +256,11 @@
               <ul class="nav nav-treeview">
                 <li class="nav-item">
                   <a href="{{url('/usuarios') }}" class="nav-link">
-                   <i class="bi bi-person-check-fill"></i>
+                    <i class="bi bi-person-check-fill"></i>
                     <p>Listados de Usuarios</p>
                   </a>
                 </li>
-                
+
               </ul>
             </li>
           </ul>
@@ -313,9 +273,19 @@
     <!--begin::App Main-->
     <main class="app-main">
 
-    @yield('content')
+    @if (session('success') && session('icon') )
+      <script>
+        Swal.fire({
+          title: "Mensaje",
+          text: "{{ session('success') }}",
+          icon: "{{ session('icon') }}"
+        });
+      </script>
+    @endif
+     
+      @yield('content')
 
-    
+
     </main>
     <!--end::App Main-->
     <!--begin::Footer-->
@@ -336,29 +306,32 @@
   <!--end::App Wrapper-->
   <!--begin::Script-->
   <!--begin::Third Party Plugin(OverlayScrollbars)-->
-  <script
-    src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
     crossorigin="anonymous"></script>
   <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
-  <script
-    src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
     crossorigin="anonymous"></script>
   <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
-    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
   <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
   <script src="{{ asset('dist/js/adminlte.js') }}"></script>
   <!--end::Required Plugin(AdminLTE)-->
+
+ 
+
+ 
+
   <!--begin::OverlayScrollbars Configure-->
   <script>
+
+
     const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
     const Default = {
       scrollbarTheme: 'os-theme-light',
       scrollbarAutoHide: 'leave',
       scrollbarClickScroll: true,
     };
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
 
       // Disable OverlayScrollbars on mobile devices to prevent touch interference
