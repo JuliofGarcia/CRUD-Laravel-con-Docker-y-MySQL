@@ -97,10 +97,17 @@
 
   <!--begin::Required Plugin(AdminLTE)-->
   <link rel="stylesheet" href="{{ asset('dist/css/adminlte.css') }}" />
+
   <!--end::Required Plugin(AdminLTE)-->
+
+  
 </head>
 <!--end::Head-->
 <!--begin::Body-->
+
+
+
+
 
 <body class="login-page bg-body-secondary">
   <main class="login-box">
@@ -177,11 +184,9 @@
           <!--end::Row-->
         </form>
 
-        <!-- /.social-auth-links -->
+      
 
-        <p class="mb-1">
-          <a href="{{ route('password.request') }}"> {{ __('Olvidé mi contraseña') }} </a>
-        </p>
+        
         <p class="mb-0">
           <a href="{{ route('register') }}" class="text-center"> {{ __('Registrarse') }} </a>
         </p>
@@ -244,6 +249,20 @@
   <!--end::Color Mode Toggle-->
 
   <!--end::Script-->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                icon: @json(session('icon', 'success')),
+                title: 'Registro exitoso',
+                text: @json(session('success')),
+            });
+        </script>
+    @endif
+</body>
+
 </body>
 <!--end::Body-->
 

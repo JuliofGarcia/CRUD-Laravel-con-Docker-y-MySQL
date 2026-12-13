@@ -9,7 +9,7 @@
             <h3 class="card-title">Dashboard</h3>
           </div>
           <div class="card-body ">
-            <p>Welcome to the admin dashboard.</p>
+            <p>Bienvenido al panel de administración</p>
           </div>
         </div>
         <div class="col-lg-3 col-6 mt-3">

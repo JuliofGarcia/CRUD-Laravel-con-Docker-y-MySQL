@@ -1,27 +1,44 @@
 @extends('layouts.admin')
-
+<style>
+  .users-pagination nav .small.text-muted {
+     color: #64748b !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.52rem 0.75rem;
+    margin: 0;
+    margin-right: 0.5rem;
+    
+  }
+  .users-pagination nav ul.pagination {
+    margin-bottom: 0;
+    
+}
+</style>
 @section('content')
   <div class="container-fluid">
     <div class="row">
       <div class="col-12">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Users</h3>
+            <h3 class="card-title">Usuarios</h3>
           </div>
           <div class="card-body">
-            <p>List of all users.</p>
+            <p>Lista de usuarios</p>
             <div class="mb-3 d-flex justify-content-end">
               <a href="{{ url('/usuarios/create') }}" class="btn btn-sm btn-success"><i class="bi bi-person-fill-add"></i>
-                Create User</a>
+                Crear Usuario</a>
             </div>
 
             <table class="table table-bordered table-striped">
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Name</th>
+                  <th>Nombre</th>
                   <th>Email</th>
-                  <th>Actions</th>
+                  <th>Acciones</th>
                 </tr>
               </thead>
               <tbody>
@@ -40,12 +57,12 @@
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
                     <td>
-                      <a href="{{ url('/usuarios/' . $user->id) }}" class="btn btn-sm btn-primary">View</a>
-                      <a href="{{ url('/usuarios/' . $user->id . '/edit') }}" class="btn btn-sm btn-warning">Edit</a>
+                      <a href="{{ url('/usuarios/' . $user->id) }}" class="btn btn-sm btn-primary">Ver</a>
+                      <a href="{{ url('/usuarios/' . $user->id . '/edit') }}" class="btn btn-sm btn-warning">Editar</a>
                       <form action="{{ url('/usuarios/' . $user->id) }}" method="POST" style="display: inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-danger" onclick="confirmDelete(event)">Delete</button>
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="confirmDelete(event)">Eliminar</button>
                       </form>
                       <script>
                         function confirmDelete(event) {
@@ -83,6 +100,9 @@
               </tbody>
 
             </table>
+            <div class="d-flex justify-content-center mt-3 users-pagination">
+              {{ $users->links() }}
+            </div>
             </ul>
           </div>
         </div>
