@@ -13,7 +13,7 @@
                 @method('PUT')
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">Name:</label>
+                    <label for="name" class="form-label">Nombre:</label>
                     <input type="text" name="name" id="name" class="form-control" value="{{ old('name',$user->name) }}" required>
                     @error('name')
                         <div class="text-danger">{{ $message }}</div>
@@ -28,14 +28,14 @@
                     @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="password" class="form-label">Password:</label>
+                    <label for="password" class="form-label">Contraseña:</label>
                     <input type="password" name="password" id="password" class="form-control">
                     @error('password')
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
                 </div>
                 <div class="mb-3">
-                    <label for="password_confirmation" class="form-label">Confirm Password:</label>
+                    <label for="password_confirmation" class="form-label">Confirmar contraseña:</label>
                     <input type="password" name="password_confirmation" id="password_confirmation" class="form-control">
                 </div>
 

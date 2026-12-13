@@ -6,13 +6,13 @@
       <div class="col-12">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Create User</h3>
+            <h3 class="card-title">Crear usuario</h3>
           </div>
           <div class="card-body">
             <form action="{{ url('/usuarios') }}" method="POST">
               @csrf
               <div class="form-group">
-                <label for="name">Name</label>
+                <label for="name">Nombre</label>
                 <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" required value="{{ old('name') }}">
                 @error('name')
                   <span class="invalid-feedback">{{ $message }}</span>
@@ -26,14 +26,14 @@
                 @enderror
               </div>
               <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">Contraseña</label>
                 <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
                 @error('password')
                   <span class="invalid-feedback">{{ $message }}</span>
                 @enderror
               </div>
               <div class="form-group">
-                <label for="password_confirmation">Confirm Password</label>
+                <label for="password_confirmation">Confirmar contraseña</label>
                 <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror" id="password_confirmation" name="password_confirmation"
                   required>
                 @error('password_confirmation')
