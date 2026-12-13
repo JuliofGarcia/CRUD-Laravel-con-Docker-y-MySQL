@@ -42,8 +42,8 @@
               </div>
               <div class="form-group mt-3 d-flex justify-content-between">
 
-                <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i></i> Create User</button>
-                <a href="{{ url('/usuarios') }}" class="btn btn-danger"><i class="bi bi-x-circle-fill"></i> Cancel</a>
+                <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Crear usuario</button>
+                <a href="{{ url('/usuarios') }}" class="btn btn-danger"><i class="bi bi-x-circle-fill"></i> Cancelar</a>
               </div>
 
             </form>

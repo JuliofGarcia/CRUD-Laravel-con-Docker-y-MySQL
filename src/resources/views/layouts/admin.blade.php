@@ -66,7 +66,6 @@
   <!--begin::Accessibility Features-->
   <!-- Skip links will be dynamically added by accessibility.js -->
   <meta name="supported-color-schemes" content="light dark" />
-  <base href="{{ asset('dist') }}/" />
   <link rel="preload" href="{{ asset('dist/css/adminlte.css') }}" as="style" />
   <!--end::Accessibility Features-->
 
@@ -90,9 +89,10 @@
   <link rel="stylesheet" href="{{ asset('dist/css/adminlte.css') }}" />
   <!--end::Required Plugin(AdminLTE)-->
 
-   <!--SweetAlert2-->
-   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!--SweetAlert2-->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  @stack('styles')
 </head>
 <!--end::Head-->
 <!--begin::Body-->
@@ -272,17 +272,24 @@
     <!--end::Sidebar-->
     <!--begin::App Main-->
     <main class="app-main">
+      @if (session('success'))
+        <script>
+          Swal.fire({
+            title: "Éxito",
+            text: @json(session('success')),
+            icon: @json(session('icon', 'success'))
+          });
+        </script>
+      @elseif (session('error'))
+        <script>
+          Swal.fire({
+            title: "Error",
+            text: @json(session('error')),
+            icon: @json(session('icon', 'error'))
+          });
+        </script>
+      @endif
 
-    @if (session('success') && session('icon') )
-      <script>
-        Swal.fire({
-          title: "Mensaje",
-          text: "{{ session('success') }}",
-          icon: "{{ session('icon') }}"
-        });
-      </script>
-    @endif
-     
       @yield('content')
 
 
@@ -291,11 +298,11 @@
     <!--begin::Footer-->
     <footer class="app-footer">
       <!--begin::To the end-->
-      
+
       <!--begin::Copyright-->
       <strong>
         Copyright &copy; {{ date('Y') }}&nbsp;
-        
+
       </strong>
       All rights reserved.
       <!--end::Copyright-->
@@ -316,9 +323,9 @@
   <script src="{{ asset('dist/js/adminlte.js') }}"></script>
   <!--end::Required Plugin(AdminLTE)-->
 
- 
 
- 
+
+
 
   <!--begin::OverlayScrollbars Configure-->
   <script>
@@ -360,6 +367,7 @@
   <!--end::Color Mode Toggle-->
 
   <!--end::Script-->
+  @stack('scripts')
 </body>
 <!--end::Body-->
 

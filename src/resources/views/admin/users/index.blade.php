@@ -1,23 +1,25 @@
 @extends('layouts.admin')
-<style>
-  .users-pagination nav .small.text-muted {
-     color: #64748b !important;
-    font-size: 0.875rem;
-    font-weight: 500;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
-    padding: 0.52rem 0.75rem;
-    margin: 0;
-    margin-right: 0.5rem;
-    
-  }
-  .users-pagination nav ul.pagination {
-    margin-bottom: 0;
-    
-}
-</style>
+
 @section('content')
+  <style>
+    .users-pagination nav .small.text-muted {
+      color: #64748b !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.52rem 0.75rem;
+      margin: 0;
+      margin-right: 0.5rem;
+
+    }
+
+    .users-pagination nav ul.pagination {
+      margin-bottom: 0;
+
+    }
+  </style>
   <div class="container-fluid">
     <div class="row">
       <div class="col-12">
@@ -42,18 +44,11 @@
                 </tr>
               </thead>
               <tbody>
-                @php
-                  $contador = 0;
-                @endphp
 
                 @foreach ($users as $user)
 
-                  @php
-                    $contador = $contador + 1;
-                  @endphp
-
-                  <tr>
-                    <td>{{ $contador }}</td>
+                 <tr>
+                    <td>{{$users->firstItem() + $loop->index}}</td>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
                     <td>
@@ -64,35 +59,6 @@
                         @method('DELETE')
                         <button type="submit" class="btn btn-sm btn-danger" onclick="confirmDelete(event)">Eliminar</button>
                       </form>
-                      <script>
-                        function confirmDelete(event) {
-                          event.preventDefault();
-                          const form = event.target.form; // Get the form element
-
-                          Swal.fire({
-                            title: "¿Estás seguro?",
-                            text: "Estás a punto de eliminar este usuario. Esta acción no se puede deshacer.",
-                            icon: "warning",
-                            showCancelButton: true,
-                            confirmButtonText: "Si, eliminarlo!",
-                            cancelButtonText: "No, cancelar!",
-                            reverseButtons: true,
-                            confirmButtonColor: '#27a532', // Red color for the confirm button
-                            cancelButtonColor: '#d33'
-                          }).then((result) => {
-                            if (result.isConfirmed) {
-                              form.submit(); // Submit the form if confirmed
-                            } else if (result.dismiss === Swal.DismissReason.cancel) {
-                              Swal.fire({
-                                title: "Cancelled",
-                                text: "Your imaginary file is safe :)",
-                                icon: "error"
-                              });
-                            }
-                          });
-                        };
-
-                      </script>
 
                     </td>
                   </tr>
@@ -103,10 +69,40 @@
             <div class="d-flex justify-content-center mt-3 users-pagination">
               {{ $users->links() }}
             </div>
-            </ul>
+
           </div>
         </div>
       </div>
     </div>
   </div>
+  <script>
+    function confirmDelete(event) {
+      event.preventDefault();
+      const form = event.target.form; // Get the form element
+
+      Swal.fire({
+        title: "¿Estás seguro?",
+        text: "Estás a punto de eliminar este usuario. Esta acción no se puede deshacer.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Si, eliminarlo!",
+        cancelButtonText: "No, cancelar!",
+        reverseButtons: true,
+        confirmButtonColor: '#27a532', // Red color for the confirm button
+        cancelButtonColor: '#d33'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          form.submit(); // Submit the form if confirmed
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+          Swal.fire({
+            title: "Cancelled",
+            text: "El usuario no ha sido eliminado.",
+            icon: "error"
+          });
+        }
+      });
+    };
+
+  </script>
+
 @endsection

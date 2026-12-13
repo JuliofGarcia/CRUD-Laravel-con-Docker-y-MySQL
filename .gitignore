@@ -1,0 +1,30 @@
+# Dependencias y compilaciones de Laravel
+/src/vendor/
+/src/node_modules/
+/src/public/build/
+/src/public/hot
+/src/public/storage
+
+# Entorno y secretos
+/src/.env
+/src/.env.backup
+/src/.env.production
+/src/storage/*.key
+.env
+
+# Logs, cachés y pruebas
+/src/storage/logs/*.log
+/src/bootstrap/cache/*.php
+!/src/bootstrap/cache/.gitignore
+/src/.phpunit.result.cache
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archivos temporales locales
+codigo_proyecto*.txt
+*.log
+*.tmp

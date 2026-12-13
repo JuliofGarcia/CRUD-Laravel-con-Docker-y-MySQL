@@ -61,7 +61,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         return view('admin.users.show', compact('user'));
-        
+
     }
 
     /**
@@ -110,11 +110,20 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        $user = User::findOrFail($id);
-        $user->delete();
 
-        return redirect()->route('usuarios.index')
-            ->with('success', 'Usuario eliminado exitosamente.')
-            ->with('icon', 'success');
+        $user = User::findOrFail($id);
+
+        if (auth()->id() === $user->id) {
+            return redirect()->route('usuarios.index')
+                ->with('error', 'No puedes eliminar tu propio usuario.')
+                ->with('icon', 'error');
+        } 
+            $user->delete();
+            return redirect()->route('usuarios.index')
+                ->with('success', 'Usuario eliminado exitosamente.')
+                ->with('icon', 'success');
+        }
+
+
     }
-}
+
